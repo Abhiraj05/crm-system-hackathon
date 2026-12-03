@@ -13,7 +13,7 @@ A web-based CRM for managing WooCommerce customers and orders, generating AI-ass
   - [Backend](#backend)
   - [Frontend](#frontend)
 - [Load fictional demo data](#load-fictional-demo-data)
-- [Use PostgreSQL (optional)](#use-postgresql-optional)
+- [Use PostgreSQL](#use-postgresql)
 - [Configuration](#configuration)
 - [Authentication and request flow](#authentication-and-request-flow)
 - [Integrations and behavior](#integrations-and-behavior)
@@ -72,16 +72,8 @@ docker-compose.yml        Optional local PostgreSQL service
 
 ## Architecture diagram
 
-```mermaid
-flowchart LR
-    Admin[Admin user] --> UI[Next.js frontend<br/>JSX, Tailwind CSS, Axios]
-    UI -->|REST requests with JWT| API[FastAPI backend]
-    API -->|Async SQLAlchemy| DB[(PostgreSQL or SQLite)]
-    API -->|Async HTTP via httpx| WC[WooCommerce REST API]
-    API -->|LangChain async| Groq[Groq API]
-    API -->|Approved email delivery| SMTP[SMTP server]
-    Startup[Backend startup] -->|Alembic migrations| DB
-```
+<img width="3068" height="1564" alt="mermaid-diagram5" src="https://github.com/user-attachments/assets/2e576c78-3277-4cf3-8cfa-ab20d0d13edf" />
+
 
 ## Requirements
 
